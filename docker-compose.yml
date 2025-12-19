@@ -1,0 +1,42 @@
+services:
+  bank-repository:
+    container_name: bank-repository
+    image: postgres:latest
+    restart: on-failure
+    ports:
+      - 5432:5432
+    volumes:
+      - D:\bank-rest\testDocker\bank-repository:/var/lib/postgresql/data # сохраняем данные в отдельную папку, чтобы при удалении контейнера данные остались
+    environment:
+      POSTGRES_DB: bank-repository
+      POSTGRES_USER: bank
+      POSTGRES_PASSWORD: bank
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -p 5432 -U bank -d bank-repository" ]
+      interval: 1h
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+      start_interval: 5s
+    networks:
+      - bank
+  bank-rest:
+    container_name: bank-rest
+    image: bank-rest-main
+    restart: on-failure
+    ports:
+      - 8999:8999
+    environment:
+      - SPRING_DATASOURCE_USERNAME=bank
+      - SPRING_DATASOURCE_PASSWORD=bank
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://bank-repository:5432/bank-repository
+      - JPA_PROPERTIES_HIBERNATE_DIALECT=org.hibernate.dialect.PostgreSQLDialect
+      - SPRINGDOC_API-DOCS_ENABLED=true
+      - SPRINGDOC_SWAGGER-UI_ENABLED=true
+    depends_on:
+        bank-repository:
+            condition: service_healthy
+    networks:
+      - bank
+networks:
+  bank:

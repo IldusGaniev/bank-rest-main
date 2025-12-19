@@ -1,0 +1,115 @@
+POST http://localhost:8989/bank/auth
+Content-Type: application/json
+
+{
+  "email": "ildus@mail.ru",
+  "password": "das"
+}
+
+###
+POST http://localhost:8989/bank/auth
+Content-Type: application/json
+
+{
+  "email": "admin@gmail.com",
+  "password": "100"
+}
+
+###
+
+GET http://localhost:8989/bank/secured
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlcyI6WyJST0xFX1VTRVIiXSwiaWQiOjgsImVtYWlsIjoiaWxkdXNAbWFpbC5ydSIsInN1YiI6ImlsZHVzIiwiaWF0IjoxNzY1ODc5ODY4LCJleHAiOjE3NjU4ODA0Njh9.AGQY8mjdTjUbuOUDknNRnGgrnukp9-e1N8vyb6zB4so
+
+###
+
+GET http://localhost:8989/bank/user
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlcyI6WyJST0xFX1VTRVIiXSwiaWQiOjgsImVtYWlsIjoiaWxkdXNAbWFpbC5ydSIsInN1YiI6ImlsZHVzIiwiaWF0IjoxNzY1ODc5ODY4LCJleHAiOjE3NjU4ODA0Njh9.AGQY8mjdTjUbuOUDknNRnGgrnukp9-e1N8vyb6zB4so
+
+###
+
+GET http://localhost:8989/bank/admin
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlcyI6WyJST0xFX1VTRVIiXSwiaWQiOjgsImVtYWlsIjoiaWxkdXNAbWFpbC5ydSIsInN1YiI6ImlsZHVzIiwiaWF0IjoxNzY1ODc5ODY4LCJleHAiOjE3NjU4ODA0Njh9.AGQY8mjdTjUbuOUDknNRnGgrnukp9-e1N8vyb6zB4so
+
+###
+
+GET http://localhost:8989/bank/admin/users
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlcyI6WyJST0xFX0FETUlOIl0sImlkIjoyLCJlbWFpbCI6ImFkbWluQGdtYWlsLmNvbSIsInN1YiI6ImFkbWluIiwiaWF0IjoxNzY1OTc0MzA2LCJleHAiOjE3NjU5NzQ5MDZ9.ulq8Ug7VZBYKQR0xADuFflwSVYfwT3OYu2qu5lsmD4o
+
+###
+
+GET http://localhost:8989/bank/admin/user/8
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlcyI6WyJST0xFX0FETUlOIl0sImlkIjoyLCJlbWFpbCI6ImFkbWluQGdtYWlsLmNvbSIsInN1YiI6ImFkbWluIiwiaWF0IjoxNzY1OTc0MzA2LCJleHAiOjE3NjU5NzQ5MDZ9.ulq8Ug7VZBYKQR0xADuFflwSVYfwT3OYu2qu5lsmD4o
+
+###
+
+POST http://localhost:8989/bank/admin/card
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlcyI6WyJST0xFX0FETUlOIl0sImlkIjoyLCJlbWFpbCI6ImFkbWluQGdtYWlsLmNvbSIsInN1YiI6ImFkbWluIiwiaWF0IjoxNzY1OTA3NTY1LCJleHAiOjE3NjU5MDgxNjV9.w8qKUaN8SEiwAc18mwEfacWFKdmrJLHsN-CU1_z6SX4
+
+{
+  "card_number": "0",
+  "status": "0",
+  "balance": "500.0",
+  "user_id": "4"
+}
+
+###
+
+DELETE http://localhost:8989/bank/admin/card/4
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlcyI6WyJST0xFX0FETUlOIl0sInN1YiI6ImFkbWluIiwiaWF0IjoxNzY1ODE2NDg1LCJleHAiOjE3NjU4MTcwODV9.TPaGDIGRQ3VEUCvFDjAO5EmUhSKb3m69aVxUwJRaX5s
+
+###
+
+GET http://localhost:8989/bank/admin/cards
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlcyI6WyJST0xFX0FETUlOIl0sImlkIjoyLCJlbWFpbCI6ImFkbWluQGdtYWlsLmNvbSIsInN1YiI6ImFkbWluIiwiaWF0IjoxNzY1ODc5OTg1LCJleHAiOjE3NjU4ODA1ODV9.7ES6AJOdmy8D-vAWlXtV8nPO7-phZvkXsxykbq8k19k
+
+###
+
+PATCH http://localhost:8989/bank/admin/block/card/10
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlcyI6WyJST0xFX0FETUlOIl0sImlkIjoyLCJlbWFpbCI6ImFkbWluQGdtYWlsLmNvbSIsInN1YiI6ImFkbWluIiwiaWF0IjoxNzY1OTc1NjQxLCJleHAiOjE3NjU5NzYyNDF9.6ggGZRXrN_kGHvjIX4hPVJJIMJPEJNJlVk7piT62mDA
+
+###
+
+PATCH http://localhost:8989/bank/admin/unblock/card/10
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlcyI6WyJST0xFX0FETUlOIl0sImlkIjoyLCJlbWFpbCI6ImFkbWluQGdtYWlsLmNvbSIsInN1YiI6ImFkbWluIiwiaWF0IjoxNzY1OTc1NjQxLCJleHAiOjE3NjU5NzYyNDF9.6ggGZRXrN_kGHvjIX4hPVJJIMJPEJNJlVk7piT62mDA
+
+###
+
+GET http://localhost:8989/bank/admin/status/card/10
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlcyI6WyJST0xFX0FETUlOIl0sImlkIjoyLCJlbWFpbCI6ImFkbWluQGdtYWlsLmNvbSIsInN1YiI6ImFkbWluIiwiaWF0IjoxNzY1OTc1NjQxLCJleHAiOjE3NjU5NzYyNDF9.6ggGZRXrN_kGHvjIX4hPVJJIMJPEJNJlVk7piT62mDA
+
+###
+
+POST http://localhost:8989/bank/registration
+Content-Type: application/json
+
+{
+  "username": "ildus",
+  "surname": "ganiev",
+  "password": "das",
+  "confirmPassword": "das",
+  "email": "ildus@mail.ru"
+}
+
+###
+GET http://localhost:8989/bank/user/cards?page=0&size=2
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlcyI6WyJST0xFX1VTRVIiXSwiaWQiOjgsImVtYWlsIjoiaWxkdXNAbWFpbC5ydSIsInN1YiI6ImlsZHVzIiwiaWF0IjoxNzY1OTc0MTgwLCJleHAiOjE3NjU5NzQ3ODB9.F7OnUweghdEAnlrRTH6_H-_fkZouDNsbxaf3Uw2OCqs
+
+###
+
+GET http://localhost:8989/bank/user/balance/card/11
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlcyI6WyJST0xFX1VTRVIiXSwiaWQiOjgsImVtYWlsIjoiaWxkdXNAbWFpbC5ydSIsInN1YiI6ImlsZHVzIiwiaWF0IjoxNzY1ODgxNTc5LCJleHAiOjE3NjU4ODIxNzl9.VKkxmRVudlVwmu3oYBE-GrdBZ_DpsrR5dAiFCi0KItU
+
+###
+
+POST http://localhost:8989/bank/user/transfer
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlcyI6WyJST0xFX1VTRVIiXSwiaWQiOjEsImVtYWlsIjoidXNlckBnbWFpbC5jb20iLCJzdWIiOiJ1c2VyIiwiaWF0IjoxNzY1OTA3NzY1LCJleHAiOjE3NjU5MDgzNjV9.t6OuAXvHAr3BDY1iPeudWz9TC9zZvx4ahQhY-iAJpvE
+
+{
+  "card_id_from": "6",
+  "card_id_to": "5",
+  "transfer_amount": "10000.0"
+}
+
+###
